@@ -17,12 +17,32 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
 
+  const validate = () => {
+    if (!email.includes("@") || !email.includes(".")) {
+      return "Please enter a valid email address";
+    }
+    if (password.length < 8) {
+      return "Password must be at least 8 characters";
+    }
+    if (!/[A-Z]/.test(password)) {
+      return "Password must contain at least one uppercase letter";
+    }
+    if (!/[0-9]/.test(password)) {
+      return "Password must contain at least one number";
+    }
+    if (password !== confirmPassword) {
+      return "Passwords do not match";
+    }
+    return null;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
+    const validationError = validate();
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -63,7 +83,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
           minLength={8}
         />
         <p className="text-xs text-gray-500">
-          Must be at least 8 characters long
+          Must be at least 8 characters, include an uppercase letter and a number
         </p>
       </div>
 
