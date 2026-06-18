@@ -18,8 +18,14 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
   const [error, setError] = useState("");
 
   const validate = () => {
+    if (!email.trim()) {
+      return "Email is required";
+    }
     if (!email.includes("@") || !email.includes(".")) {
       return "Please enter a valid email address";
+    }
+    if (!password) {
+      return "Password is required";
     }
     if (password.length < 8) {
       return "Password must be at least 8 characters";
@@ -105,7 +111,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
         </div>
       )}
 
-      <Button type="submit" className="w-full" disabled={isLoading}>
+      <Button type="submit" className="w-full" disabled={isLoading || !email || !password || !confirmPassword}>
         {isLoading ? "Creating account..." : "Sign Up"}
       </Button>
     </form>
